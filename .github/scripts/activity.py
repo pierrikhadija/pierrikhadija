@@ -67,7 +67,37 @@ def build(counts):
 {note_svg}
 </svg>'''
 
+
+def inner(svg_text):
+    """Ritorna (viewBox, contenuto) di un file svg."""
+    head = svg_text[:svg_text.index(">") + 1]
+    vb = head.split('viewBox="')[1].split('"')[0]
+    return vb, svg_text[svg_text.index(">") + 1: svg_text.rindex("</svg>")]
+
+def compose(parts_dir, activity_svg):
+    W, PAD, G = 1200, 24, 18
+    def part(name):
+        with open(os.path.join(parts_dir, name + ".svg")) as f:
+            return f.read()
+    rows = [[("banner", part("banner"))], [("intro", part("intro"))], [("projects", part("projects"))],
+            [("stack", part("stack")), ("activity", activity_svg)], [("contact", part("contact"))]]
+    body, y = [], PAD
+    for row in rows:
+        x, rh = PAD, 0
+        for name, txt in row:
+            vb, content = inner(txt)
+            w, h = (float(v) for v in vb.split()[2:])
+            body.append(f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="{vb}">{content}</svg>')
+            x += w + G; rh = max(rh, h)
+        y += rh + G
+    H = y - G + PAD
+    TW = W + 2 * PAD
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {TW} {H:.0f}" width="{TW}" height="{H:.0f}" '
+            f'role="img" aria-label="Khadija Pierri — GitHub profile">'
+            f'<rect width="{TW}" height="{H:.0f}" rx="24" fill="#0d1117"/>' + "".join(body) + "</svg>")
+
 if __name__ == "__main__":
-    out = os.path.join(os.path.dirname(__file__), "..", "..", "assets", "activity.svg")
-    with open(out, "w") as f:
-        f.write(build(fetch_counts()))
+    root = os.path.join(os.path.dirname(__file__), "..", "..")
+    act = build(fetch_counts())
+    with open(os.path.join(root, "assets", "profile.svg"), "w") as f:
+        f.write(compose(os.path.join(root, "assets", "parts"), act))
