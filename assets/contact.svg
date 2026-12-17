@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40" width="1200" height="40" role="img" aria-label="Contacts"><style>
+.m{font-family:'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace} .s{font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif}
+.in{opacity:0;animation:in .6s ease-out forwards}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.in{animation:none;opacity:1}}
+</style><rect x="420" y="1" width="170" height="38" rx="8" fill="#12142a" stroke="#262b45"/><text class="m" x="505" y="25" font-size="13" fill="#ecebff" text-anchor="middle"><tspan fill="#a970ff">in</tspan>  LinkedIn</text><rect x="610" y="1" width="170" height="38" rx="8" fill="#12142a" stroke="#262b45"/><text class="m" x="695" y="25" font-size="13" fill="#ecebff" text-anchor="middle"><tspan fill="#a970ff">@</tspan>  Email</text></svg>
